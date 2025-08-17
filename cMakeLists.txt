@@ -1,0 +1,17 @@
+# Use C++17 (you can bump to 20 if you want)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED True)
+
+# Add your source files
+# Replace main.cpp, server.cpp, etc. with actual files
+set(SOURCES
+    main.cpp
+    server.cpp
+    thread_pool.cpp
+)
+
+add_executable(server ${SOURCES})
+
+# pthread is required for multithreading
+find_package(Threads REQUIRED)
+target_link_libraries(server PRIVATE Threads::Threads)
