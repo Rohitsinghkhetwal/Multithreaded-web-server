@@ -4,8 +4,9 @@
 #include <string.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
+#include <sys/socket.h>
 
-Server::Server(int port) : port(port), server_fd(-1), running(false) {}
+Server::Server(int port) : port(port), server_fd(-1), running(false), pool(4) {}
 
 Server::~Server() {
     stop();
@@ -16,7 +17,7 @@ void Server::start() {
     int opt = 1;
 
     // Create socket file descriptor
-    if ((server_fd = socket(AF_INET, SOCK_STREAM, 0)) == 0) {
+    if ((server_fd = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
         perror("socket failed");
         exit(EXIT_FAILURE);
     }
@@ -69,6 +70,8 @@ void Server::stop() {
 }
 
 void Server::acceptClients() {
+
+  //write the remaining threadpool code here whil acceptin the clients 
     struct sockaddr_in client_address;
     socklen_t addrlen = sizeof(client_address);
 

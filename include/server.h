@@ -6,6 +6,7 @@
 #include <vector>
 #include <atomic>
 #include <mutex>
+#include "threadpool.h"
 
 class Server {
 public:
@@ -22,6 +23,8 @@ private:
 
     std::vector<std::thread> threads;
     std::mutex thread_mutex;
+    ThreadPool pool;
+
 
     void acceptClients();
     void handleClient(int client_fd);
